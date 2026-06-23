@@ -1,0 +1,255 @@
+{
+  "project": "CONCEIVE",
+  "version": "v1.1",
+  "run_id": "conceive_20260623T024603Z",
+  "author": "Olivier Ami",
+  "github": "aminoside/conceive",
+  "env": {
+    "platform": "Linux-6.6.122+-x86_64-with-glibc2.35",
+    "python": "3.12.13",
+    "in_colab": true,
+    "cuda": null,
+    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "gpu_count": 1,
+    "gpu_mem_gb": 95.6,
+    "compute_capability": "12.0",
+    "tier": "blackwell",
+    "precision": "bf16",
+    "torch_dtype": "bfloat16",
+    "use_tf32": true
+  },
+  "versions": {
+    "numpy": "2.0.2",
+    "pandas": "2.2.2",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1",
+    "matplotlib": "3.10.0",
+    "torch": "2.11.0+cu128",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.6.0",
+    "catboost": "1.2.10",
+    "fairlearn": "0.14.0",
+    "github": "unknown"
+  },
+  "validation_metrics": [
+    {
+      "model": "catboost",
+      "auroc": 0.7143364128913262,
+      "auprc": 0.6147216131032378,
+      "brier": 0.20787368560890376,
+      "auroc_ci95_lo": 0.7075153821950546,
+      "auroc_ci95_hi": 0.7204930898331668,
+      "time_s": 17.143527269363403,
+      "ici": 0.014613317927456397
+    },
+    {
+      "model": "xgboost",
+      "auroc": 0.7136591030939137,
+      "auprc": 0.6141491546697919,
+      "brier": 0.20809739390604082,
+      "auroc_ci95_lo": 0.7066385732687114,
+      "auroc_ci95_hi": 0.7197841898431975,
+      "time_s": 2.1084814071655273,
+      "ici": 0.01329760905355215
+    },
+    {
+      "model": "elasticnet",
+      "auroc": 0.7135701580467155,
+      "auprc": 0.6146267173581701,
+      "brier": 0.2081243510244215,
+      "auroc_ci95_lo": 0.7064600249651631,
+      "auroc_ci95_hi": 0.7196009932169212,
+      "time_s": 13.057085990905762,
+      "ici": 0.015212241923650716
+    },
+    {
+      "model": "jepa_frozen_logreg",
+      "auroc": 0.7129931630252762,
+      "auprc": 0.6131688701165575,
+      "brier": 0.2082891674801211,
+      "auroc_ci95_lo": 0.7058491815042874,
+      "auroc_ci95_hi": 0.719135371425834,
+      "time_s": NaN,
+      "ici": 0.01338292366357736
+    },
+    {
+      "model": "lightgbm",
+      "auroc": 0.7059368282232765,
+      "auprc": 0.6034103477130159,
+      "brier": 0.2106788162195304,
+      "auroc_ci95_lo": 0.6991754703050463,
+      "auroc_ci95_hi": 0.7124674099658044,
+      "time_s": 6.147661447525024,
+      "ici": 0.016372108552104768
+    }
+  ],
+  "loco": [
+    {
+      "held_out": "AUS",
+      "n_test": 2220,
+      "auroc": 0.7156896276535103,
+      "brier": 0.20803191450521016,
+      "auprc": 0.6139180783476015,
+      "auroc_ci95_lo": 0.6948533702546744,
+      "auroc_ci95_hi": 0.7350479124494675
+    },
+    {
+      "held_out": "DEU",
+      "n_test": 1534,
+      "auroc": 0.697577055157502,
+      "brier": 0.21385273438690686,
+      "auprc": 0.5892592284347611,
+      "auroc_ci95_lo": 0.6723371631265811,
+      "auroc_ci95_hi": 0.7219870850468477
+    },
+    {
+      "held_out": "ESP",
+      "n_test": 1762,
+      "auroc": 0.7132003028336578,
+      "brier": 0.2080450535017836,
+      "auprc": 0.5878297803869043,
+      "auroc_ci95_lo": 0.6895043802725503,
+      "auroc_ci95_hi": 0.7366921506597447
+    },
+    {
+      "held_out": "FRA",
+      "n_test": 3310,
+      "auroc": 0.7108852053318397,
+      "brier": 0.20884099136022172,
+      "auprc": 0.6049240424416142,
+      "auroc_ci95_lo": 0.6941755107041644,
+      "auroc_ci95_hi": 0.7271297413832466
+    },
+    {
+      "held_out": "GBR",
+      "n_test": 4439,
+      "auroc": 0.7007163196920337,
+      "brier": 0.21192470597475957,
+      "auprc": 0.5908713952822223,
+      "auroc_ci95_lo": 0.6848638062602451,
+      "auroc_ci95_hi": 0.717576402632084
+    },
+    {
+      "held_out": "USA",
+      "n_test": 8737,
+      "auroc": 0.6870734264434392,
+      "brier": 0.21794856327022236,
+      "auprc": 0.587262259452272,
+      "auroc_ci95_lo": 0.6755085215267127,
+      "auroc_ci95_hi": 0.6986209652079748
+    }
+  ],
+  "fairness": [
+    {
+      "sensitive_feature": "country",
+      "group": "DEU",
+      "auroc": 0.734368650462436,
+      "equalized_odds_diff": 0.06291660361314683,
+      "demographic_parity_diff": 0.039948840392105056
+    },
+    {
+      "sensitive_feature": "country",
+      "group": "FRA",
+      "auroc": 0.7024414674301034,
+      "equalized_odds_diff": 0.06291660361314683,
+      "demographic_parity_diff": 0.039948840392105056
+    },
+    {
+      "sensitive_feature": "country",
+      "group": "USA",
+      "auroc": 0.7214444592031122,
+      "equalized_odds_diff": 0.06291660361314683,
+      "demographic_parity_diff": 0.039948840392105056
+    },
+    {
+      "sensitive_feature": "country",
+      "group": "GBR",
+      "auroc": 0.7111296231218666,
+      "equalized_odds_diff": 0.06291660361314683,
+      "demographic_parity_diff": 0.039948840392105056
+    },
+    {
+      "sensitive_feature": "country",
+      "group": "AUS",
+      "auroc": 0.6898795993049747,
+      "equalized_odds_diff": 0.06291660361314683,
+      "demographic_parity_diff": 0.039948840392105056
+    },
+    {
+      "sensitive_feature": "country",
+      "group": "ESP",
+      "auroc": 0.7198733621797652,
+      "equalized_odds_diff": 0.06291660361314683,
+      "demographic_parity_diff": 0.039948840392105056
+    },
+    {
+      "sensitive_feature": "ethnicity",
+      "group": "hispanic",
+      "auroc": 0.6974461420235492,
+      "equalized_odds_diff": 0.06569940940817293,
+      "demographic_parity_diff": 0.02323026884214957
+    },
+    {
+      "sensitive_feature": "ethnicity",
+      "group": "asian",
+      "auroc": 0.7102352964080952,
+      "equalized_odds_diff": 0.06569940940817293,
+      "demographic_parity_diff": 0.02323026884214957
+    },
+    {
+      "sensitive_feature": "ethnicity",
+      "group": "white",
+      "auroc": 0.7200810477904501,
+      "equalized_odds_diff": 0.06569940940817293,
+      "demographic_parity_diff": 0.02323026884214957
+    },
+    {
+      "sensitive_feature": "ethnicity",
+      "group": "black",
+      "auroc": 0.710937354177378,
+      "equalized_odds_diff": 0.06569940940817293,
+      "demographic_parity_diff": 0.02323026884214957
+    },
+    {
+      "sensitive_feature": "ethnicity",
+      "group": "other",
+      "auroc": 0.692302553727526,
+      "equalized_odds_diff": 0.06569940940817293,
+      "demographic_parity_diff": 0.02323026884214957
+    },
+    {
+      "sensitive_feature": "couple_type",
+      "group": "hetero",
+      "auroc": 0.7150479281327018,
+      "equalized_odds_diff": 0.04192669723821674,
+      "demographic_parity_diff": 0.022264049742744207
+    },
+    {
+      "sensitive_feature": "couple_type",
+      "group": "ssf",
+      "auroc": 0.693217413337134,
+      "equalized_odds_diff": 0.04192669723821674,
+      "demographic_parity_diff": 0.022264049742744207
+    },
+    {
+      "sensitive_feature": "couple_type",
+      "group": "single",
+      "auroc": 0.727025042825679,
+      "equalized_odds_diff": 0.04192669723821674,
+      "demographic_parity_diff": 0.022264049742744207
+    }
+  ],
+  "hyperparameters": {
+    "jepa_pretrain_epochs": 200,
+    "jepa_latent_dim": 256,
+    "jepa_depth": 4,
+    "jepa_mask_ratio": 0.4,
+    "xgb_trees": 5000,
+    "seeds": [
+      42,
+      1337,
+      2026
+    ]
+  },
+  "notes": "JEPA arm is exploratory (H5). Confirmatory tier = supervised baselines."
+}
