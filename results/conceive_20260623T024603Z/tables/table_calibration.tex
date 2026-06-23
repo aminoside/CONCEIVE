@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrrrr}
+\toprule
+model & auroc & auprc & brier & auroc_ci95_lo & auroc_ci95_hi & time_s & ici \\
+\midrule
+catboost & 0.714 & 0.615 & 0.208 & 0.708 & 0.720 & 17.144 & 0.015 \\
+xgboost & 0.714 & 0.614 & 0.208 & 0.707 & 0.720 & 2.108 & 0.013 \\
+elasticnet & 0.714 & 0.615 & 0.208 & 0.706 & 0.720 & 13.057 & 0.015 \\
+jepa_frozen_logreg & 0.713 & 0.613 & 0.208 & 0.706 & 0.719 & NaN & 0.013 \\
+lightgbm & 0.706 & 0.603 & 0.211 & 0.699 & 0.712 & 6.148 & 0.016 \\
+\bottomrule
+\end{tabular}
