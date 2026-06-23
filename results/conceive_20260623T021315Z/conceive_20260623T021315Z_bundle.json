@@ -1,0 +1,233 @@
+{
+  "project": "CONCEIVE",
+  "version": "v1.0",
+  "run_id": "conceive_20260623T021315Z",
+  "author": "Olivier Ami",
+  "github": "aminoside/conceive",
+  "env": {
+    "platform": "Linux-6.6.122+-x86_64-with-glibc2.35",
+    "python": "3.12.13",
+    "in_colab": true,
+    "cuda": null,
+    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "gpu_count": 1,
+    "gpu_mem_gb": 95.6,
+    "compute_capability": "12.0",
+    "tier": "blackwell",
+    "precision": "bf16",
+    "torch_dtype": "bfloat16",
+    "use_tf32": true
+  },
+  "versions": {
+    "numpy": "2.0.2",
+    "pandas": "2.2.2",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1",
+    "matplotlib": "3.10.0",
+    "torch": "2.11.0+cu128",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.6.0",
+    "catboost": "1.2.10",
+    "fairlearn": "0.14.0",
+    "github": "unknown"
+  },
+  "validation_metrics": [
+    {
+      "model": "elasticnet",
+      "auroc": 0.6992828472775282,
+      "auprc": 0.6184848146377634,
+      "brier": 0.21472046976307552,
+      "time_s": 8.043941974639893,
+      "ici": 0.012917210565211877
+    },
+    {
+      "model": "catboost",
+      "auroc": 0.6991515740175243,
+      "auprc": 0.6179484373056183,
+      "brier": 0.21483779837501168,
+      "time_s": 15.232850790023804,
+      "ici": 0.016091415235223804
+    },
+    {
+      "model": "xgboost",
+      "auroc": 0.6986514009810963,
+      "auprc": 0.6168252374860366,
+      "brier": 0.21501987407537193,
+      "time_s": 0.9976344108581543,
+      "ici": 0.01592339016497135
+    },
+    {
+      "model": "jepa_frozen_logreg",
+      "auroc": 0.6977078800679355,
+      "auprc": 0.6160774899336801,
+      "brier": 0.2152050616358091,
+      "time_s": NaN,
+      "ici": 0.0134403554292306
+    },
+    {
+      "model": "lightgbm",
+      "auroc": 0.6908050554905933,
+      "auprc": 0.607284912124143,
+      "brier": 0.21756837799092,
+      "time_s": 5.248176097869873,
+      "ici": 0.017730855187211417
+    }
+  ],
+  "loco": [
+    {
+      "held_out": "AUS",
+      "n_test": 2220,
+      "auroc": 0.7080287962297308,
+      "brier": 0.2135235594338487,
+      "auprc": 0.6197452713169331
+    },
+    {
+      "held_out": "DEU",
+      "n_test": 1534,
+      "auroc": 0.6854094775297471,
+      "brier": 0.21924777854466224,
+      "auprc": 0.6007471311291247
+    },
+    {
+      "held_out": "ESP",
+      "n_test": 1762,
+      "auroc": 0.6957246205013012,
+      "brier": 0.21511181213744665,
+      "auprc": 0.5787519005119773
+    },
+    {
+      "held_out": "FRA",
+      "n_test": 3310,
+      "auroc": 0.696456553835563,
+      "brier": 0.21390720358660512,
+      "auprc": 0.609719000611208
+    },
+    {
+      "held_out": "GBR",
+      "n_test": 4439,
+      "auroc": 0.6842231675894687,
+      "brier": 0.21841029490107852,
+      "auprc": 0.5936775461077326
+    },
+    {
+      "held_out": "USA",
+      "n_test": 8737,
+      "auroc": 0.6766249158128081,
+      "brier": 0.22335549779254457,
+      "auprc": 0.5966453800080439
+    }
+  ],
+  "fairness": [
+    {
+      "sensitive_feature": "country",
+      "group": "DEU",
+      "auroc": 0.7066145251767407,
+      "equalized_odds_diff": 0.06367895214352942,
+      "demographic_parity_diff": 0.043480699364795594
+    },
+    {
+      "sensitive_feature": "country",
+      "group": "FRA",
+      "auroc": 0.6910053979158849,
+      "equalized_odds_diff": 0.06367895214352942,
+      "demographic_parity_diff": 0.043480699364795594
+    },
+    {
+      "sensitive_feature": "country",
+      "group": "USA",
+      "auroc": 0.7076460121556982,
+      "equalized_odds_diff": 0.06367895214352942,
+      "demographic_parity_diff": 0.043480699364795594
+    },
+    {
+      "sensitive_feature": "country",
+      "group": "GBR",
+      "auroc": 0.6954844212137407,
+      "equalized_odds_diff": 0.06367895214352942,
+      "demographic_parity_diff": 0.043480699364795594
+    },
+    {
+      "sensitive_feature": "country",
+      "group": "AUS",
+      "auroc": 0.6720836134577732,
+      "equalized_odds_diff": 0.06367895214352942,
+      "demographic_parity_diff": 0.043480699364795594
+    },
+    {
+      "sensitive_feature": "country",
+      "group": "ESP",
+      "auroc": 0.7081506444245044,
+      "equalized_odds_diff": 0.06367895214352942,
+      "demographic_parity_diff": 0.043480699364795594
+    },
+    {
+      "sensitive_feature": "ethnicity",
+      "group": "hispanic",
+      "auroc": 0.6787314444506125,
+      "equalized_odds_diff": 0.07390695944060677,
+      "demographic_parity_diff": 0.032996142010302154
+    },
+    {
+      "sensitive_feature": "ethnicity",
+      "group": "asian",
+      "auroc": 0.6921308553700064,
+      "equalized_odds_diff": 0.07390695944060677,
+      "demographic_parity_diff": 0.032996142010302154
+    },
+    {
+      "sensitive_feature": "ethnicity",
+      "group": "white",
+      "auroc": 0.7066348034489408,
+      "equalized_odds_diff": 0.07390695944060677,
+      "demographic_parity_diff": 0.032996142010302154
+    },
+    {
+      "sensitive_feature": "ethnicity",
+      "group": "black",
+      "auroc": 0.692834608599207,
+      "equalized_odds_diff": 0.07390695944060677,
+      "demographic_parity_diff": 0.032996142010302154
+    },
+    {
+      "sensitive_feature": "ethnicity",
+      "group": "other",
+      "auroc": 0.6790081971868315,
+      "equalized_odds_diff": 0.07390695944060677,
+      "demographic_parity_diff": 0.032996142010302154
+    },
+    {
+      "sensitive_feature": "couple_type",
+      "group": "hetero",
+      "auroc": 0.7000567917261313,
+      "equalized_odds_diff": 0.042527109853842504,
+      "demographic_parity_diff": 0.00906975704721985
+    },
+    {
+      "sensitive_feature": "couple_type",
+      "group": "ssf",
+      "auroc": 0.6757590497560058,
+      "equalized_odds_diff": 0.042527109853842504,
+      "demographic_parity_diff": 0.00906975704721985
+    },
+    {
+      "sensitive_feature": "couple_type",
+      "group": "single",
+      "auroc": 0.7138747884940778,
+      "equalized_odds_diff": 0.042527109853842504,
+      "demographic_parity_diff": 0.00906975704721985
+    }
+  ],
+  "hyperparameters": {
+    "jepa_pretrain_epochs": 200,
+    "jepa_latent_dim": 256,
+    "jepa_depth": 4,
+    "jepa_mask_ratio": 0.4,
+    "xgb_trees": 5000,
+    "seeds": [
+      42,
+      1337,
+      2026
+    ]
+  },
+  "notes": "JEPA arm is exploratory (H5). Confirmatory tier = supervised baselines."
+}
